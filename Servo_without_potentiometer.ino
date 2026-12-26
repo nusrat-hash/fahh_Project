@@ -1,17 +1,24 @@
 #include <Servo.h>
-#define pot_pin A3
+#define button 2
 #define Servo_pin 3
 
 Servo s1;
+int state = LOW;
+int angle = 0;
 void setup() {
-  pinMode(pot_pin, INPUT);
+  pinMode(button, INPUT);
   s1.attach(Servo_pin);
   s1.write(0);
 }
 
 void loop() {
-  int val = analogRead(pot_pin);
-  int angle = map(val,0, 1023, 0,180);
-  s1.write(angle);
-  
+  state = digitalRead(button);
+  if(state == HIGH) {
+    angle = 180;
+    s1.write(angle);
+  }
+  else {
+    angle = 0;
+    s1.write(angle);
+  }
 }
